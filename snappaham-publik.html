@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="SnapPaham — foto catatan atau unggah modul PDF/DOC/DOCX, jadi video penjelasan 60 detik dan kuis latihan 5 soal.">
+<meta name="description" content="SnapPaham — foto catatan atau unggah modul PDF/DOC/DOCX, jadi video ringkasan visual 60 detik dengan narasi suara dan kuis latihan 5 soal.">
 <link rel="icon" href="data:,">
 <title>SnapPaham — Foto Catatan Jadi Video 60 Detik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -252,11 +252,47 @@ input:focus,textarea:focus{border-color:var(--violet);outline:none;box-shadow:0 
 .scene-bgs i::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;left:-82px;bottom:52px;background:rgba(0,0,0,.14)}
 .player[data-scene="0"] .bg0,.player[data-scene="1"] .bg1,.player[data-scene="2"] .bg2,
 .player[data-scene="3"] .bg3,.player[data-scene="4"] .bg4{opacity:1}
-.bg0{background:linear-gradient(165deg,#1B2A6B 0%,#6C4CF1 55%,#C73B9B 115%)}
-.bg1{background:linear-gradient(165deg,#053F3A 0%,#0E9B8A 58%,#35C48D 120%)}
-.bg2{background:linear-gradient(165deg,#6E2410 0%,#E85D26 55%,#FFB020 122%)}
-.bg3{background:linear-gradient(165deg,#5C1458 0%,#C22E7E 55%,#FF8A5B 122%)}
-.bg4{background:linear-gradient(165deg,#2A0E44 0%,#6C2BD9 55%,#C07A12 125%)}
+.bg0{background:var(--bg0,linear-gradient(165deg,#1B2A6B 0%,#6C4CF1 55%,#C73B9B 115%))}
+.bg1{background:var(--bg1,linear-gradient(165deg,#053F3A 0%,#0E9B8A 58%,#35C48D 120%))}
+.bg2{background:var(--bg2,linear-gradient(165deg,#6E2410 0%,#E85D26 55%,#FFB020 122%))}
+.bg3{background:var(--bg3,linear-gradient(165deg,#5C1458 0%,#C22E7E 55%,#FF8A5B 122%))}
+.bg4{background:var(--bg4,linear-gradient(165deg,#2A0E44 0%,#6C2BD9 55%,#C07A12 125%))}
+/* Pola latar per tema */
+.player[data-pattern="waves"] .screen::before{background-image:radial-gradient(circle at 18px 18px,rgba(255,255,255,.5) 2px,transparent 2.6px),radial-gradient(circle at 42px 42px,rgba(255,255,255,.28) 3px,transparent 3.6px);background-size:52px 52px,68px 68px;opacity:.5}
+.player[data-pattern="grid"] .screen::before{background-image:linear-gradient(rgba(255,255,255,.22) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.22) 1.5px,transparent 1.5px);background-size:26px 26px;opacity:.55}
+.player[data-pattern="stars"] .screen::before{background-image:radial-gradient(circle,#fff 1.8px,transparent 2.4px),radial-gradient(circle,rgba(255,255,255,.7) 1.2px,transparent 1.8px);background-size:44px 44px,30px 30px;background-position:0 0,14px 18px;opacity:.75}
+.player[data-pattern="confetti"] .screen::before{background-image:radial-gradient(circle,rgba(255,255,255,.65) 2.4px,transparent 3px),linear-gradient(45deg,transparent 46%,rgba(255,255,255,.35) 46%,rgba(255,255,255,.35) 54%,transparent 54%);background-size:36px 36px,28px 28px;opacity:.55}
+.player[data-pattern="rays"] .screen::before{background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.16) 0 10px,transparent 10px 26px);background-size:auto;opacity:.8;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 58%);mask-image:linear-gradient(180deg,#000 0%,transparent 58%)}
+.player[data-pattern="leaves"] .screen::before{background-image:radial-gradient(ellipse 14px 7px at 16px 16px,rgba(255,255,255,.35) 55%,transparent 60%),radial-gradient(ellipse 10px 5px at 40px 38px,rgba(255,255,255,.22) 55%,transparent 60%);background-size:54px 54px;opacity:.6}
+/* Animasi masuk per tema */
+@keyframes zoomPop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes flipIn{from{opacity:0;transform:rotate(-3deg) translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+.player[data-anim="zoom"] .screen.scene-enter .key-text,.player[data-anim="zoom"] .screen.scene-enter .scene-label{animation:zoomPop .55s cubic-bezier(.2,1.4,.4,1) both}
+.player[data-anim="slide"] .screen.scene-enter .key-text,.player[data-anim="slide"] .screen.scene-enter .scene-label{animation:slideLeft .55s cubic-bezier(.2,1.2,.4,1) both}
+.player[data-anim="flip"] .screen.scene-enter .key-text,.player[data-anim="flip"] .screen.scene-enter .scene-label{animation:flipIn .6s cubic-bezier(.2,1.3,.4,1) both}
+.player .scene-art{filter:hue-rotate(var(--hue,0deg)) saturate(var(--sat,1))}
+/* Bilah tema di atas pemutar */
+.theme-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:18px;padding:11px 13px;box-shadow:var(--shadow);margin-bottom:14px}
+.theme-bar .t-dots{display:flex;gap:4px;flex:none}
+.theme-bar .t-dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(22,34,74,.25);margin-left:-7px}
+.theme-bar .t-dots i:first-child{margin-left:0}
+.theme-bar strong{font-family:var(--display);color:var(--navy);font-size:14.5px}
+.theme-bar span{font-size:12.5px;color:var(--muted);font-weight:700}
+.theme-bar .sp{flex:1}
+.theme-bar button{min-height:38px;padding:7px 13px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--navy)}
+.theme-bar button:hover{border-color:var(--violet);color:var(--violet)}
+/* Pilihan tema di halaman Gaya */
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:380px){.theme-grid{grid-template-columns:1fr}}
+.theme-opt{display:flex;gap:11px;align-items:center;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px 13px;box-shadow:0 3px 0 rgba(22,34,74,.06);width:100%}
+.theme-opt .sw{display:flex;flex:none}
+.theme-opt .sw i{width:22px;height:22px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(22,34,74,.28);margin-left:-9px}
+.theme-opt .sw i:first-child{margin-left:0}
+.theme-opt strong{display:block;font-family:var(--display);color:var(--navy);font-size:15px;line-height:1.25}
+.theme-opt span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block}
+.theme-opt[aria-checked="true"]{border-color:var(--violet);background:linear-gradient(150deg,#F0EBFF,#fff 78%)}
+.badge.theme{background:#16224A;color:#FFE1A8}
 .player .screen::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;
   background-image:radial-gradient(rgba(255,255,255,.35) 1.6px,transparent 1.8px);background-size:24px 24px;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 42%);mask-image:linear-gradient(180deg,#000 0%,transparent 42%)}
@@ -401,7 +437,7 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
       <span class="ring-deco" aria-hidden="true"></span>
       <span class="tag"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>SnapPaham</span>
       <h1>Foto catatanmu, jadi video penjelasan <span class="hl">60 detik.<svg viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C30 2 60 2 118 5" fill="none" stroke="#FFB020" stroke-width="4" stroke-linecap="round"/></svg></span></h1>
-      <p>Potret halaman buku atau catatan tulisan tangan — atau unggah modul PDF/DOC/DOCX — lalu belajar dari video singkat dan kuis 5 soal dari materimu sendiri.</p>
+      <p>Potret halaman buku atau catatan tulisan tangan — atau unggah modul PDF/DOC/DOCX — lalu belajar dari video ringkasan visual 60 detik lengkap dengan narasi suara, plus kuis 5 soal dari materimu sendiri. Tiap materi dapat tema video yang beda, jadi nggak monoton.</p>
       <div class="cta-row">
         <button class="btn btn-light" data-goto="create" data-source="foto">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -410,6 +446,14 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
         <button class="btn btn-ghost" data-goto="create" data-source="modul">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>
           Unggah Modul
+        </button>
+        <button class="btn btn-ghost" data-goto="create" data-source="teks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>
+          Tulis / Tempel Teks
+        </button>
+        <button class="btn btn-ghost" id="btn-sample-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          Coba Contoh
         </button>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -424,27 +468,6 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
       </div>
     </div>
 
-    <h2 class="sec">Mulai dari mana?</h2>
-    <p class="sec-sub">Pilih sumber materi yang kamu punya.</p>
-    <div class="source-grid">
-      <button class="source-card" data-goto="create" data-source="foto">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
-        <strong>Foto / gambar</strong><span>Halaman buku, slide cetak, atau catatan tulisan tangan (JPG/PNG).</span>
-      </button>
-      <button class="source-card" data-goto="create" data-source="modul">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></span>
-        <strong>Modul PDF / DOC / DOCX</strong><span>File modul belajar dibaca isinya, lalu dibuatkan video dan kuis.</span>
-      </button>
-      <button class="source-card" data-goto="create" data-source="teks">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span>
-        <strong>Tulis / tempel teks</strong><span>Sudah punya teks materi? Tempel langsung, tanpa foto.</span>
-      </button>
-      <button class="source-card" id="btn-sample-card">
-        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor" stroke="none"/></svg></span>
-        <strong>Coba contoh</strong><span>Lihat alurnya lewat sesi contoh Fotosintesis.</span>
-      </button>
-    </div>
-
     <h2 class="sec">Cara kerjanya</h2>
     <p class="sec-sub">Tiga langkah, satu konsep inti per sesi.</p>
     <div class="steps">
@@ -454,7 +477,7 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
     </div>
 
     <h2 class="sec">Kemajuanmu</h2>
-    <p class="sec-sub">Selama halaman ini terbuka.</p>
+    <p class="sec-sub">Dihitung selama halaman ini terbuka — sesi &amp; skor belum tersimpan permanen, jadi akan kosong lagi kalau halaman ditutup atau di-refresh.</p>
     <div class="stats">
       <div class="stat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 22 8.5 12 15 2 8.5"/><polyline points="2 15.5 12 22 22 15.5"/></svg></span><b id="stat-sessions">0</b><span>Sesi dibuat</span></div>
       <div class="stat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><polyline points="22 4 12 14 9 11"/></svg></span><b id="stat-quizzes">0</b><span>Kuis selesai</span></div>
@@ -464,7 +487,7 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
     <h2 class="sec">Sesi terakhir</h2>
     <p class="sec-sub">Ulangi sebelum ujian biar makin nempel.</p>
     <div id="home-sessions"></div>
-    <footer class="note">Penjelasan dan kuis disusun hanya dari materi yang kamu kirim.<br>Foto dan file diproses di perangkatmu.</footer>
+    <footer class="note">Penjelasan dan kuis disusun hanya dari materi yang kamu kirim.<br>Foto dan file diproses di perangkatmu, dan sesi belajarmu hanya tersimpan selama halaman ini terbuka.</footer>
   </section>
 
   <!-- ================= BUAT: SUMBER ================= -->
@@ -484,6 +507,7 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
       <button class="btn btn-primary" id="btn-pick">Pilih File</button>
       <input type="file" id="file-input" hidden accept="image/*,.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
     </div>
+    <p class="hint" style="text-align:center;margin-top:12px">Batas unggahan: maks. 25 MB per file · PDF dibaca sampai 60 halaman pertama · satu file untuk satu sesi (satu konsep inti).</p>
     <div class="alert err" id="create-error" hidden role="alert"></div>
 
     <div class="tips">
@@ -554,6 +578,10 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
       <button class="choice" role="radio" aria-checked="false" data-level="ujian"><span class="radio"></span><span><strong>Persiapan ujian</strong><span>Kalimat materi yang lebih panjang dan menantang.</span></span></button>
     </div>
 
+    <label class="field" id="theme-label">Tema tampilan video</label>
+    <p class="hint" style="margin:0 0 4px">Biar tiap materi videonya beda rasa — warna, pola latar, animasi, dan ornamennya berubah. Pilih “Otomatis” kalau mau sistem yang pilihkan dari isi materimu.</p>
+    <div class="theme-grid" role="radiogroup" aria-labelledby="theme-label" id="theme-group"></div>
+
     <div class="alert info" id="style-summary"></div>
     <div class="sticky-cta"><button class="btn btn-primary btn-block" id="btn-generate">Buat Video &amp; Kuis</button></div>
   </section>
@@ -579,7 +607,15 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
       <button class="back-btn" data-goto="library" aria-label="Ke Perpustakaan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
       <h2 id="video-title">Video penjelasan</h2>
     </div>
-    <p class="sec-sub" id="video-meta" style="margin:2px 0 16px"></p>
+    <p class="sec-sub" id="video-meta" style="margin:2px 0 12px"></p>
+
+    <div class="theme-bar" id="theme-bar">
+      <span class="t-dots" id="theme-dots" aria-hidden="true"></span>
+      <span><strong id="theme-name">Tema: Nebula</strong><br><span id="theme-desc">Otomatis dari materimu</span></span>
+      <span class="sp"></span>
+      <button type="button" id="btn-theme-next">Ganti Tema</button>
+      <button type="button" id="btn-theme-random">Acak</button>
+    </div>
 
     <div class="player" id="player" data-scene="0">
       <div class="screen" id="player-screen">
@@ -791,7 +827,7 @@ footer.note{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
   <!-- ================= PERPUSTAKAAN ================= -->
   <section class="view" id="view-library" aria-label="Perpustakaan sesi">
     <div class="flow-head"><h2>Perpustakaan</h2></div>
-    <p class="sec-sub">Sesi belajarmu selama halaman ini terbuka — buka lagi kapan pun untuk mengulang.</p>
+    <p class="sec-sub">Buka lagi kapan pun selama halaman ini terbuka — sesi ikut hilang kalau halaman ditutup atau di-refresh.</p>
     <div class="search-row">
       <input type="search" id="library-search" placeholder="Cari judul, mata pelajaran, atau nama file…" aria-label="Cari sesi">
     </div>
@@ -864,7 +900,39 @@ function ensureLib(key,src,test){
 var sessions=[];           /* sesi selama halaman terbuka */
 var current=null;          /* sesi yang sedang dibuka */
 var draft=null;            /* draf dari alur buat */
-var styleChoice="santai", levelChoice="menengah";
+var styleChoice="santai", levelChoice="menengah", themeChoice="auto";
+
+/* ================= Tema video — biar tiap materi beda tampilan ================= */
+var VIDEO_THEMES=[
+ {id:"nebula",name:"Nebula Ungu",desc:"Ungu–pink kosmik, pola titik bintang",pattern:"stars",anim:"zoom",hue:"0deg",sat:"1",
+  bgs:["linear-gradient(165deg,#1B2A6B 0%,#6C4CF1 55%,#C73B9B 115%)","linear-gradient(165deg,#2A145E 0%,#7C3AED 55%,#E84393 120%)","linear-gradient(165deg,#3B1160 0%,#9333EA 55%,#F472B6 122%)","linear-gradient(165deg,#1E1B6B 0%,#4F46E5 55%,#C73B9B 122%)","linear-gradient(165deg,#2A0E44 0%,#6C2BD9 55%,#C07A12 125%)"],
+  dots:["#6C4CF1","#E84393","#FFB020"]},
+ {id:"ocean",name:"Samudra Dalam",desc:"Biru laut dalam, pola gelembung ombak",pattern:"waves",anim:"slide",hue:"-18deg",sat:"1.05",
+  bgs:["linear-gradient(165deg,#04263B 0%,#0B6FA4 55%,#2D9CDB 115%)","linear-gradient(165deg,#043B3A 0%,#0E9B8A 55%,#35C48D 120%)","linear-gradient(165deg,#062A5E 0%,#2563EB 55%,#38BDF8 122%)","linear-gradient(165deg,#07332E 0%,#0F766E 55%,#2DD4BF 122%)","linear-gradient(165deg,#0B2447 0%,#19376D 55%,#576CBC 125%)"],
+  dots:["#0B6FA4","#2DD4BF","#38BDF8"]},
+ {id:"sunset",name:"Senja Membara",desc:"Oranye–merah hangat, pola garis cahaya",pattern:"rays",anim:"flip",hue:"14deg",sat:"1.12",
+  bgs:["linear-gradient(165deg,#5C1A06 0%,#E85D26 55%,#FFB020 115%)","linear-gradient(165deg,#6E1020 0%,#D64541 55%,#FF8A5B 120%)","linear-gradient(165deg,#4A1042 0%,#B83280 55%,#FF8A5B 122%)","linear-gradient(165deg,#7A2E0E 0%,#EA580C 55%,#FACC15 122%)","linear-gradient(165deg,#3B0A2E 0%,#9D174D 55%,#F59E0B 125%)"],
+  dots:["#E85D26","#FFB020","#D64541"]},
+ {id:"forest",name:"Hutan Rimba",desc:"Hijau daun segar, pola dedaunan",pattern:"leaves",anim:"slide",hue:"-32deg",sat:"1.08",
+  bgs:["linear-gradient(165deg,#0B2E1F 0%,#15803D 55%,#4ADE80 115%)","linear-gradient(165deg,#052E2B 0%,#0F766E 55%,#5EEAD4 120%)","linear-gradient(165deg,#1A2E05 0%,#65A30D 55%,#BEF264 122%)","linear-gradient(165deg,#0B2E1F 0%,#059669 55%,#6EE7B7 122%)","linear-gradient(165deg,#14240A 0%,#3F6212 55%,#EAB308 125%)"],
+  dots:["#15803D","#4ADE80","#BEF264"]},
+ {id:"candy",name:"Permen Pop",desc:"Pink–kuning ceria, pola confetti",pattern:"confetti",anim:"zoom",hue:"22deg",sat:"1.18",
+  bgs:["linear-gradient(165deg,#831843 0%,#EC4899 55%,#F9A8D4 115%)","linear-gradient(165deg,#7C2D12 0%,#F97316 55%,#FDE68A 120%)","linear-gradient(165deg,#365314 0%,#84CC16 55%,#FDE047 122%)","linear-gradient(165deg,#164E63 0%,#06B6D4 55%,#F0ABFC 122%)","linear-gradient(165deg,#581C87 0%,#A855F7 55%,#FB7185 125%)"],
+  dots:["#EC4899","#FDE047","#06B6D4"]},
+ {id:"midnight",name:"Kelas Malam",desc:"Navy–emas elegan, pola papan tulis",pattern:"grid",anim:"flip",hue:"-8deg",sat:".92",
+  bgs:["linear-gradient(165deg,#0B1026 0%,#1E2A44 55%,#8A6D1B 115%)","linear-gradient(165deg,#101736 0%,#2B3A6E 55%,#C9A227 120%)","linear-gradient(165deg,#0F1B2D 0%,#334155 55%,#94A3B8 122%)","linear-gradient(165deg,#171233 0%,#3B2F63 55%,#D97706 122%)","linear-gradient(165deg,#0B1026 0%,#3B2F1B 55%,#FFB020 125%)"],
+  dots:["#1E2A44","#FFB020","#94A3B8"]},
+ {id:"sakura",name:"Sakura Lembut",desc:"Merah muda pastel, pola titik lembut",pattern:"dots",anim:"zoom",hue:"30deg",sat:"1.02",
+  bgs:["linear-gradient(165deg,#6B2140 0%,#DB2777 55%,#FDA4AF 115%)","linear-gradient(165deg,#5B2A6E 0%,#A855F7 55%,#F9A8D4 120%)","linear-gradient(165deg,#7A1F2B 0%,#E11D48 55%,#FDBA74 122%)","linear-gradient(165deg,#4A2A6B 0%,#8B5CF6 55%,#FDA4AF 122%)","linear-gradient(165deg,#5C1458 0%,#C22E7E 55%,#FFC4A3 125%)"],
+  dots:["#DB2777","#FDA4AF","#A855F7"]}
+];
+function themeById(id){ for(var i=0;i<VIDEO_THEMES.length;i++)if(VIDEO_THEMES[i].id===id)return VIDEO_THEMES[i]; return VIDEO_THEMES[0]; }
+function hashText(s){ var h=5381; s=String(s||""); for(var i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return h; }
+function autoThemeId(seedText){ return VIDEO_THEMES[hashText(seedText)%VIDEO_THEMES.length].id; }
+function resolveThemeId(session){
+  if(session.themeChoice&&session.themeChoice!=="auto")return session.themeChoice;
+  return autoThemeId((session.title||"")+"|"+(session.subject||"")+"|"+String(session.text||"").slice(0,600));
+}
 var libraryFilter="semua";
 var deleteTargetId=null;
 
@@ -885,7 +953,7 @@ function makeSample(){
     id:"contoh-fotosintesis", title:"Fotosintesis", subject:"Biologi",
     sourceType:"contoh", fileName:"Contoh sesi — materi Fotosintesis", fileSize:null,
     pages:1, pagesLabel:"1 halaman contoh", readStatus:"berhasil",
-    text:SAMPLE_TEXT, style:"santai", level:"menengah",
+    text:SAMPLE_TEXT, style:"santai", level:"menengah", themeChoice:"auto",
     createdAt:new Date(), lastScore:null, attempts:0, quizSeed:1, isSample:true
   };
   s.scenes=buildScenes(s); s.quiz=buildQuiz(s,1);
@@ -1028,6 +1096,8 @@ function sessionCardHTML(s){
   var dateStr=s.createdAt.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"});
   var statusCls=s.readStatus==="berhasil"?"ok":s.readStatus==="gagal"?"err":s.readStatus==="membaca"?"warn":"";
   var score=s.lastScore==null?"":"<span class=\"badge score\">Skor kuis "+s.lastScore+"</span>";
+  var sourceBadge=s.isSample?"<span class=\"badge ok\">± 2 menit belajar</span>":"<span class=\"badge\">"+esc(SOURCE_LABEL[s.sourceType]||s.sourceType)+"</span>";
+  var themeBadge="<span class=\"badge theme\">Tema: "+esc(themeById(resolveThemeId(s)).name)+"</span>";
   return "<article class=\"session-card src-"+icCls+"\">"
     +"<span class=\"card-blob\" aria-hidden=\"true\"></span>"
     +"<div class=\"top\"><span class=\"file-ic "+icCls+"\">"+icText+"</span><div style=\"flex:1;min-width:0\">"
@@ -1036,9 +1106,10 @@ function sessionCardHTML(s){
     +"<div class=\"meta\">"+esc(s.fileName)+(s.fileSize?" · "+fmtSize(s.fileSize):"")+"</div>"
     +"</div></div>"
     +"<div class=\"badges\">"
-    +"<span class=\"badge\">"+esc(SOURCE_LABEL[s.sourceType]||s.sourceType)+"</span>"
+    +sourceBadge
     +"<span class=\"badge\">"+esc(s.pagesLabel||((s.pages||1)+" halaman"))+"</span>"
     +"<span class=\"badge "+statusCls+"\">"+esc(STATUS_LABEL[s.readStatus]||s.readStatus)+"</span>"
+    +themeBadge
     +score
     +"</div>"
     +"<div class=\"actions\">"
@@ -1341,11 +1412,30 @@ function bindChoices(groupId,attr,setter){
 }
 bindChoices("#style-group","style",function(v){styleChoice=v;});
 bindChoices("#level-group","level",function(v){levelChoice=v;});
+/* Render pilihan tema (Otomatis + 7 tema) */
+(function renderThemeOptions(){
+  var grid=$("#theme-group"); if(!grid)return;
+  var autoDots=["#6C4CF1","#0E9B8A","#E85D26"];
+  var html="<button class=\"theme-opt\" role=\"radio\" aria-checked=\"true\" data-theme=\"auto\"><span class=\"sw\">"+autoDots.map(function(c){return "<i style=\"background:"+c+"\"></i>";}).join("")+"</span><span><strong>Otomatis — beda tiap materi</strong><span>Sistem memilih dari judul &amp; isi materimu, jadi upload berikutnya bisa beda lagi.</span></span></button>";
+  html+=VIDEO_THEMES.map(function(t){
+    return "<button class=\"theme-opt\" role=\"radio\" aria-checked=\"false\" data-theme=\""+t.id+"\"><span class=\"sw\">"+t.dots.map(function(c){return "<i style=\"background:"+c+"\"></i>";}).join("")+"</span><span><strong>"+esc(t.name)+"</strong><span>"+esc(t.desc)+"</span></span></button>";
+  }).join("");
+  grid.innerHTML=html;
+  grid.addEventListener("click",function(e){
+    var btn=e.target.closest("[data-theme]"); if(!btn)return;
+    themeChoice=btn.getAttribute("data-theme");
+    $$("#theme-group .theme-opt").forEach(function(c){c.setAttribute("aria-checked",c===btn?"true":"false");});
+    updateStyleSummary();
+  });
+})();
 var STYLE_LABEL={santai:"Santai",formal:"Formal",ujian:"Persiapan ujian"};
 var LEVEL_LABEL={dasar:"Dasar",menengah:"Menengah",ujian:"Persiapan ujian"};
 function updateStyleSummary(){
   if(!draft)return;
-  $("#style-summary").textContent="Sesi \u201C"+(draft.title||"Tanpa judul")+"\u201D · gaya "+STYLE_LABEL[styleChoice]+" · kuis tingkat "+LEVEL_LABEL[levelChoice]+" · dari "+(SOURCE_LABEL[draft.sourceType]||draft.sourceType).toLowerCase()+" ("+(draft.pagesLabel||"1 halaman")+").";
+  var themeTxt=themeChoice==="auto"
+    ?"tema Otomatis ("+themeById(autoThemeId((draft.title||"")+"|"+(draft.subject||"")+"|"+String(draft.text||"").slice(0,600))).name+" untuk materi ini)"
+    :"tema "+themeById(themeChoice).name;
+  $("#style-summary").textContent="Sesi \u201C"+(draft.title||"Tanpa judul")+"\u201D · gaya "+STYLE_LABEL[styleChoice]+" · kuis tingkat "+LEVEL_LABEL[levelChoice]+" · "+themeTxt+" · dari "+(SOURCE_LABEL[draft.sourceType]||draft.sourceType).toLowerCase()+" ("+(draft.pagesLabel||"1 halaman")+").";
 }
 $("#btn-generate").addEventListener("click",function(){
   show("process");
@@ -1367,7 +1457,7 @@ function createSessionFromDraft(){
     sourceType:draft.sourceType, fileName:draft.fileName, fileSize:draft.fileSize,
     pages:draft.pages||1, pagesLabel:draft.pagesLabel||"1 halaman",
     readStatus:draft.readStatus, text:draft.text,
-    style:styleChoice, level:levelChoice,
+    style:styleChoice, level:levelChoice, themeChoice:themeChoice,
     createdAt:new Date(), lastScore:null, attempts:0, quizSeed:1, isSample:false
   };
   s.scenes=buildScenes(s); s.quiz=buildQuiz(s,1);
@@ -1392,12 +1482,36 @@ function sceneAt(sec){
   }
   return {idx:current.scenes.length-1,start:acc-current.scenes[current.scenes.length-1].duration};
 }
+function applyThemeToPlayer(session){
+  var t=themeById(resolveThemeId(session));
+  session._themeId=t.id;
+  var p=$("#player");
+  p.setAttribute("data-theme",t.id);
+  p.setAttribute("data-pattern",t.pattern);
+  p.setAttribute("data-anim",t.anim);
+  t.bgs.forEach(function(g,i){ p.style.setProperty("--bg"+i,g); });
+  p.style.setProperty("--hue",t.hue);
+  p.style.setProperty("--sat",t.sat);
+  $("#theme-name").textContent="Tema: "+t.name;
+  $("#theme-desc").textContent=(session.themeChoice&&session.themeChoice!=="auto")?"Dipilih manual — bisa diganti kapan pun":"Otomatis dari materimu — materi lain, tema lain";
+  $("#theme-dots").innerHTML=t.dots.map(function(c){return "<i style=\"background:"+c+"\"></i>";}).join("");
+  var prog=$("#video-progress"); if(prog)prog.style.background="linear-gradient(90deg,"+t.dots[0]+","+t.dots[1]+","+t.dots[2]+")";
+  return t;
+}
+function setSessionTheme(id){
+  if(!current)return;
+  current.themeChoice=id;
+  var t=applyThemeToPlayer(current);
+  renderScene(video.sceneIdx>=0?video.sceneIdx:0);
+  toast("Tema diganti ke "+t.name+".");
+}
 function openSession(id,goQuiz){
   var s=sessions.filter(function(x){return x.id===id;})[0];
   if(!s)return;
   current=s;
+  applyThemeToPlayer(s);
   $("#video-title").textContent=s.title;
-  $("#video-meta").textContent=(s.subject?s.subject+" · ":"")+"Video 60 detik · gaya "+STYLE_LABEL[s.style]+" · dari "+(SOURCE_LABEL[s.sourceType]||s.sourceType).toLowerCase()+" ("+(s.pagesLabel||"1 halaman")+")";
+  $("#video-meta").textContent=(s.subject?s.subject+" · ":"")+"Video 60 detik · gaya "+STYLE_LABEL[s.style]+" · tema "+themeById(resolveThemeId(s)).name+" · dari "+(SOURCE_LABEL[s.sourceType]||s.sourceType).toLowerCase()+" ("+(s.pagesLabel||"1 halaman")+")";
   $("#scene-chips").innerHTML=s.scenes.map(function(sc,i){
     return "<button class=\"chip\" data-scene=\""+i+"\"><span class=\"dot\" aria-hidden=\"true\"></span>"+esc(sc.label)+"</button>";
   }).join("");
@@ -1481,6 +1595,18 @@ function resetVideo(){
   if(current)renderScene(0);
   renderVideoTime();
 }
+$("#btn-theme-next").addEventListener("click",function(){
+  if(!current)return;
+  var cur=themeById(resolveThemeId(current));
+  var idx=VIDEO_THEMES.indexOf(cur);
+  setSessionTheme(VIDEO_THEMES[(idx+1)%VIDEO_THEMES.length].id);
+});
+$("#btn-theme-random").addEventListener("click",function(){
+  if(!current)return;
+  var cur=resolveThemeId(current), next=cur;
+  while(next===cur)next=VIDEO_THEMES[Math.floor(Math.random()*VIDEO_THEMES.length)].id;
+  setSessionTheme(next);
+});
 $("#btn-play").addEventListener("click",function(){ video.playing?pauseVideo():playVideo(); });
 $("#btn-restart").addEventListener("click",function(){ resetVideo(); playVideo(); });
 $("#btn-voice").addEventListener("click",function(){
